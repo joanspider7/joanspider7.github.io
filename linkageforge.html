@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LinkageForge | Joan Delgadillo</title>
+<link rel="icon" href="mark.svg"><style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1060px);color:#101e34;font:17px/1.55 Arial,sans-serif;padding:24px 0 60px}header,nav,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #cedaea}a{color:#124fef;text-decoration:none;font-size:15px}section{padding-top:40px}small,output{font: bold 13px monospace;color:#124fef}small{letter-spacing:1.4px}h1,h2{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.05em;margin:8px 0}p{color:#44546b;max-width:73ch;margin:12px 0 24px}.panel{border-radius:18px;background:#f0f5fc;display:grid;grid-template-columns:2fr 1fr;align-items:center;overflow:hidden;margin:22px 0}aside{padding:24px;background:#e5edfa;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:16px}aside p{margin:0;font-size:15px}button{cursor:pointer;font:bold 14px Arial;padding:12px 16px;border:0;background:white;color:#101e34;border-radius:9px}button[aria-pressed=true],#play{color:white;background:#124fef}input{width:100%;margin:0;accent-color:#124fef;cursor:pointer}label{font-size:15px;font-weight:bold;gap:5px}svg{display:block;width:100%;background:radial-gradient(#c7d5eb 1px,transparent 1px) center/20px 20px}#part{width:min(100%,430px);aspect-ratio:1;margin:auto;background-size:600% 600%;touch-action:pan-y;cursor:grab}#part:active{cursor:grabbing}article{padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:30px;border-bottom:1px solid #cedaea}article p{font-size:16px}#chooser{display:grid;gap:6px}#chooser button{text-align:left}@media(max-width:730px){.panel,article{grid-template-columns:1fr}article{gap:0}aside{padding:18px}#part{width:90%}}
+</style>
+<header><strong>Joan Delgadillo</strong><nav><a href="./#projects">← All projects</a></nav></header>
+<section id=forge><small>KINEMATICS &nbsp;·&nbsp; PYTHON</small><h1>LinkageForge</h1>
+<p>How does a rotating crank make a rocker swing? I built a four-bar simulator in Jupyter to make that motion easier to see. In this browser adaptation, change the blue crank’s length and watch how the orange point’s path changes.</p>
+<div class=panel><svg viewBox="0 0 660 440" role=img aria-label="Four-bar linkage with fixed pivots, blue crank, navy coupler, teal rocker and orange coupler path">
+<g transform="translate(182 284) scale(86 -86)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M0 0H3.5" stroke="#93a5bf" stroke-width=".1" stroke-dasharray=".12 .14"/>
+<path d="M-.22 -.25 L0 0 .22 -.25Z M3.28 -.25 L3.5 0 3.72 -.25Z" fill="#99aec9"/>
+<path id=trace stroke="#df601b" stroke-width=".03"/>
+<path id=plate fill="#cedcef" stroke="#8599b4" stroke-width=".02"/>
+<g stroke-width=".17"><path id=crank stroke="#124fef"/><path id=bar stroke="#101e34"/><path id=rocker stroke="#00837d"/></g>
+<g fill="white" stroke="#101e34" stroke-width=".045"><circle r=".103"/><circle cx="3.5" r=".103"/><circle id=A r=".103"/><circle id=B r=".103"/><circle id=P r=".105" fill="#ef722b" stroke="white"/></g></g>
+<g font-family="monospace" font-size="15" font-weight="bold"><text x="24" y="34" fill="#124fef">CRANK</text><text x="106" y="34" fill="#101e34">COUPLER</text><text x="206" y="34" fill="#00837d">ROCKER</text><text x="300" y="34" fill="#c34e0c">POINT PATH</text></g></svg>
+<aside>
+<label>Crank length <output id=lengthOut></output><input id=len type=range min=.5 max=1.4 step=.05 value=1></label>
+<label>Input angle <output id=angleOut></output><input id=theta type=range min=0 max=360 value=45></label>
+<label>Speed <output id=speedOut></output><input id=speed type=range min=2 max=24 value=10></label>
+<nav><button id=play>Play</button><button id=reset>Reset</button></nav>
+<p>Fixed lengths in relative units: coupler 3, rocker 2.5, ground 3.5. This range keeps the crank free to turn a full revolution.</p></aside></div>
+<article><div><b>Building the simulator</b><p>I used NumPy and SciPy to solve for joint positions, angular velocities and accelerations. I added controls with ipywidgets and used Matplotlib to animate the mechanism and trace a point fixed to the coupler.</p></div>
+<div><b>Checking the motion</b><p>I compared the solver with hand calculations. Six tests check link lengths, joint positions at 0° and 90°, Grashof classification, coupler path closure and velocity consistency.</p></div></article></section>
+<a href="./#projects" style="display:inline-block;margin-top:24px">← All projects</a><script>
+const $=s=>document.getElementById(s), rad=Math.PI/180;
+function solve(t){
+ let a=+$('len').value,x=a*Math.cos(t),y=a*Math.sin(t),u=3.5-x,v=-y,d=Math.hypot(u,v),q=(d*d+9-6.25)/(2*d),h=Math.sqrt(9-q*q),bx=x+(q*u-h*v)/d,by=y+(q*v+h*u)/d,r=Math.atan2(by-y,bx-x)+.3;
+ return [[x,y],[bx,by],[x+1.5*Math.cos(r),y+1.5*Math.sin(r)]]
+}
+let angle=45,run=false,last;
+function draw(){
+ const [a,b,p]=solve(angle*rad);
+ for(let [id,pos] of Object.entries({A:a,B:b,P:p})){ $(id).setAttribute('cx',pos[0]);$(id).setAttribute('cy',pos[1]) }
+ for(let [id,path] of Object.entries({crank:'M0 0L'+a,bar:'M'+a+'L'+b,rocker:'M3.5 0L'+b,plate:'M'+a+'L'+b+'L'+p+'Z'}))$(id).setAttribute('d',path);
+ $('theta').value=Math.round(angle);$('angleOut').value=Math.round(angle)+'°';$('speedOut').value=$('speed').value+' rpm'
+}
+function update(){
+ $('trace').setAttribute('d','M'+Array.from({length:360},(_,i)=>solve(i*rad)[2]).join('L')+'Z');
+ $('lengthOut').value=(+$('len').value).toFixed(2);draw()
+}
+let raf;
+function tick(now){if(last)angle=(angle+Math.min(now-last,60)*.006*Number($('speed').value))%360;last=now;draw();raf=requestAnimationFrame(tick)}
+function playing(on){cancelAnimationFrame(raf);run=on;last=null;$('play').textContent=run?'Pause':'Play';if(run)raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>playing(!run);$('len').oninput=update;$('speed').oninput=draw;$('theta').oninput=()=>{playing(false);angle=+$('theta').value;draw()};
+$('reset').onclick=()=>{playing(false);angle=45;$('speed').value=10;$('len').value=1;update()};update();
+</script></html>
