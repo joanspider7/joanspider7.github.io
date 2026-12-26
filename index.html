@@ -5,7 +5,14 @@
 <title>Joan Delgadillo | Mechanical Engineering</title>
 <meta name="description" content="Joan Delgadillo’s engineering portfolio: spacecraft structures, Formula SAE manufacturing, and hardware test automation at Amazon.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="work.js" defer></script>
-</head>
+<style>
+.cubspot{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:center;padding:32px 0;border-top:1px solid var(--rule)}
+.tiles{margin-bottom:32px}.cubview{background:radial-gradient(#fbfcff,#dce6f3);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.cubview img{height:clamp(180px,17vw,240px);padding:16px;object-fit:contain;filter:drop-shadow(2px 8px 6px #20385830);transition:transform .3s}
+.cubspot:hover img{transform:scale(1.04)}.cubspot h3{margin:8px 0 12px}.cubspot p:not(.tag){max-width:53ch;color:var(--muted);font-size:1.08rem;margin-bottom:12px}
+.zoom.flight{height:auto;margin:auto;width:min(100%,300px)}.zoom.flight img{padding:0;height:auto}
+@media(max-width:760px){.cubspot{grid-template-columns:1fr;gap:16px;border:0;padding:6px 0 32px}.cubview img{height:50vw}}
+</style></head>
 <body id="top">
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="mark.svg" alt="" width="44" height="32">Joan Delgadillo</a>
@@ -47,8 +54,12 @@
 <p>Machining battery pack tabs and a suspension rocker, and cutting nickel fuse samples for electrical testing.</p>
 <span class="read">View project</span></a>
 </div>
-<div class="more"><a href="#lioncub"><span class="tag">Columbia Space Initiative</span><h3>LionCub flight hardware</h3><span class="read">View project</span></a>
-<a href="#amazon"><span class="tag">Amazon</span><h3>Hardware test automation</h3><span class="read">View project</span></a></div>
+<a class="cubspot" href="#lioncub">
+<div class="cubview"><img src="lioncub.webp" alt="Prelaunch model of LionCub with its door closed"></div>
+<div><p class="tag">Columbia Space Initiative</p><h3>LionCub flight hardware</h3>
+<p>Modeling a spring-driven slider and drilling the aluminum flight frame for Columbia’s first satellite.</p>
+<span class="read">View project</span></div></a>
+<div class="more"><a href="#amazon"><span class="tag">Amazon</span><h3>Hardware test automation</h3><span class="read">View project</span></a></div>
 </section>
 <section id="about"><div class="wrap block split">
 <div><h2>About me</h2><p class="meta">New York, NY</p></div>

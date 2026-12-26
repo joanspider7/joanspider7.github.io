@@ -37,12 +37,13 @@ const projects={
  },
  lioncub:{
   title:'LionCub flight hardware',group:'Columbia Space Initiative',role:'CubeSat Structures Team',date:'1U CubeSat · Reached orbit',
-  intro:'On Columbia’s first satellite, I worked on the spring mechanism for a door that was designed to open in orbit so a camera could photograph a resin-printed Roar-ee, Columbia’s mascot.',
+  intro:'LionCub reached orbit as Columbia’s first satellite. I worked on the mechanism designed to move a resin-printed Roar-ee, our school mascot, into view of the onboard camera.',
   sections:[
-   ['Modeling the spring mount','I built CAD models of the existing door-opening mechanism and proposed how to position and attach the spring inside the 1U frame. My teammates and I refined the mounting concept for the assembly that flew.'],
-   ['Working on flight hardware','I used a drill press to make mounting holes in the satellite’s aluminum flight frame, then checked the hole sizes against the fasteners we would use during assembly.'],
-   ['Flight status','LionCub reached orbit. When we began tracking the satellite, we had not yet confirmed whether the door had opened.']
-  ]
+   ['Inside a 1U CubeSat','The door and slider had to fit inside the frame for launch. I modeled the existing spring mechanism in CAD and proposed how to mount it. My teammates refined the mounting arrangement for the hardware that flew.','lioncub','Prelaunch CAD assembly with the hinged door closed. The final door is shown below.'],
+   ['How the slider works','The burn wire was designed to release the restraint. The spring would then drive the slider outward, pushing the door open and carrying Roar-ee into the camera’s view.','slider','The blue slider travels along the silver guide.'],
+   ['Working on flight hardware','I used a drill press to make mounting holes in the aluminum flight frame and checked the hole sizes against the assembly fasteners. We tracked LionCub in orbit, but I don’t have confirmation that the door opened.','flight','The assembled satellite before launch. The door hinge is visible on the right.']
+  ],
+  credit:'CAD models and flight hardware photo: Columbia Space Initiative, LionCub team. Render colors distinguish components and do not indicate flight materials.'
  },
  amazon:{
   title:'Hardware test automation',group:'Amazon · Cupertino, CA',role:'Software Development Engineer Intern',date:'May – August 2026',
