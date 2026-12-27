@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emotion recognition with Python | Joan Delgadillo</title>
+<meta name="description" content="A USC SHINE research project on how closely emotion labels match a sentence. Try a six-scenario demonstration of valence, arousal and dominance.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<style>
+main,header>div,footer>div{width:min(91%,1080px);margin:auto}
+header>div,footer>div,.line,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div,footer>div{padding:21px 0}header a,footer a,.next{color:#124fef;font-weight:700}
+main{padding:48px 0 30px}main h1{font:700 clamp(2.25rem,5vw,4.1rem)/1.04 Space,Arial,sans-serif;letter-spacing:-.045em;margin:14px 0 18px}
+main p{max-width:73ch;color:#44546b;font-size:1.08rem}.lead9{font-size:1.2rem}
+.demo9,.research9{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:28px 0}
+.demo9{padding:clamp(18px,3vw,34px);background:#f2f6fc;border:1px solid #dae4f1;border-radius:16px}
+main h2{font:700 1.55rem/1.18 Space,Arial,sans-serif;margin-bottom:12px;letter-spacing:-.025em}
+#sentence{font:700 1.52rem/1.3 Space,Arial,sans-serif;color:#101e34;min-height:4em;margin:16px 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.choices button{padding:11px 2px;background:white;border:1px solid #bdcde3;border-radius:8px;font-weight:700;font-size:.96rem}
+.choices button:hover{border-color:#124fef}.choices button[aria-pressed=true]{color:white;background:#124fef;border-color:#124fef}
+main .small9,.legend,.ends{font-size:.91rem;color:#44546b}
+.chart9{padding:20px;background:white;border-radius:12px}.legend{justify-content:flex-start;gap:20px;margin-bottom:17px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#124fef;margin-right:6px;border-radius:50%}.legend span+span:before{background:#08766a;border-radius:1px}
+.track9{height:26px;display:grid;gap:4px;margin:5px 0;background:linear-gradient(90deg,transparent 49.8%,#cbd8eb 50%,transparent 50.2%)}
+.track9 i{background:#124fef;border-radius:5px;height:10px;display:block}.track9 i+i{background:#08766a}
+.ends{display:flex;justify-content:space-between;margin-bottom:12px}.nums{font: .9rem Mono,monospace;color:#124fef}.nums b{color:#08766a}
+#feedback{margin:8px 0 12px;color:#1c3658;min-height:3em}.research9 p{margin-bottom:12px}.research9{border-top:1px solid #d5deeb;padding-top:26px}footer{background:#f2f6fc}
+@media(max-width:800px){.demo9,.research9{grid-template-columns:1fr;gap:18px}#sentence,#feedback{min-height:0}main{padding-top:28px}.chart9{padding:14px}.choices button{font-size:.875rem}.demo9{padding:14px}.choices{gap:5px}}
+</style></head>
+<body><header><div><a class="brand" href="./"><img width="40" src="mark.svg" alt="">Joan Delgadillo</a><a href="./#projects">← All projects</a></div></header>
+<main><p class="kicker">USC Interaction Lab · SHINE 2024</p>
+<h1>Emotion recognition with Python</h1>
+<p class="lead9">How close is “annoyed” to “angry”? I built a Python survey to compare the emotion someone reads in a sentence with the intended emotion. Instead of relying on an exact word match, I compared three dimensions: valence, arousal and dominance (VAD).</p>
+<section class="demo9" aria-label="Illustrative emotion comparison">
+<div><div class="line"><span class="tag" id="count"></span><button class="next" id="next">Next scenario →</button></div>
+<p id="sentence"></p>
+<strong>Which emotion comes through?</strong><div class="choices" role="group" aria-label="Choose an emotion"></div>
+<p id="feedback" aria-live="polite"></p>
+<p class="small9">This browser demo uses new examples and illustrative scores from 0 to 1. They aren’t study data or original lexicon values. Your selections stay in this tab.</p></div>
+<div class="chart9"><h2>Compare the responses</h2><div class="legend"><span>Scenario target</span><span>Your choice</span></div><div id="graphs"></div></div>
+</section>
+<section class="research9"><div><h2>How I built the survey</h2>
+<p>I used pandas to look up words in the NRC VAD Lexicon and NumPy to average the scores of words the survey recognized. I compared each one-word response with the sentence averages and gave feedback on which dimensions were higher or lower.</p>
+<p>One limitation of averaging words is that context can change their meaning. For example, “ready” and “not ready” can suggest very different feelings.</p></div>
+<div><h2>What the study found</h2>
+<p>Eleven participants aged 16–27 interpreted six sentences. I compared how far their guesses fell from the target VAD values and presented the results in a research poster.</p>
+<p>The comparison of mean VAD distance between female and male participants was not statistically significant at the 0.05 level (p = 0.10). The small, uneven sample and limited set of prompts make the findings exploratory.</p>
+<a class="btn primary" href="USC-SHINE-2024.pdf" target="_blank" rel="noopener">View research poster (PDF) ↗</a></div></section>
+</main><footer><div><strong>Joan Delgadillo</strong><a href="./#projects">← All projects</a></div></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const scores={Angry:[.12,.91,.72],Happy:[.91,.68,.74],Surprised:[.62,.89,.42],Sad:[.14,.24,.29],Annoyed:[.26,.57,.61],Confused:[.38,.46,.23]};
+const cases=[
+['The printer jammed again, just after I cleared it for the third time.','Annoyed'],
+['I opened the door and found my entire team waiting with a cake.','Surprised'],
+['Both diagrams say to start here, but the arrows point in opposite directions.','Confused'],
+['We finally got the prototype running, and I can’t stop smiling.','Happy'],
+['Someone deliberately took credit for my work, and I’m furious.','Angry'],
+['I packed up my bench after our last meeting. I’m going to miss this team.','Sad']];
+const axes=[['Valence','Unpleasant','Pleasant'],['Arousal','Calm','Activated'],['Dominance','Less in control','More in control']];
+let index=0;
+const buttons=Object.keys(scores).map(label=>{
+ const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>draw(label);document.querySelector('.choices').append(btn);return btn
+});
+function draw(choice){
+ const [sentence,label]=cases[index],target=scores[label],guess=scores[choice];
+ byId('count').textContent='Scenario '+(index+1)+' / '+cases.length;
+ byId('sentence').textContent='“'+sentence+'”';
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===choice)));
+ byId('graphs').innerHTML=axes.map(([name,left,right],i)=>'<div class="line"><strong>'+name+'</strong><span class="nums">'+target[i].toFixed(2)+' / <b>'+(guess?guess[i].toFixed(2):'—')+'</b></span></div><div class="track9" aria-hidden="true"><i style="width:'+target[i]*100+'%"></i><i style="width:'+(guess?guess[i]*100:0)+'%"></i></div><div class="ends"><span>'+left+'</span><span>'+right+'</span></div>').join('');
+ let message='Choose a word to compare it with the target. Try a second word to see what changes.';
+ if(guess){
+ const diff=target.map((v,i)=>Math.abs(v-guess[i])),j=diff.indexOf(Math.max(...diff));
+ message=choice===label?'You matched the intended emotion: '+label.toLowerCase()+'. Try another choice to compare.':'The intended emotion was '+label.toLowerCase()+'. The largest difference is '+axes[j][0].toLowerCase()+': your choice is '+diff[j].toFixed(2)+(guess[j]>target[j]?' higher.':' lower.');
+ }
+ byId('feedback').textContent=message;
+}
+byId('next').onclick=()=>{index=(index+1)%cases.length;draw()};draw();
+</script></body></html>
