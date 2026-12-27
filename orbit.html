@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubeSat component viewer | Joan Delgadillo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#13233e;font:16px/1.5 Arial,sans-serif}main{width:min(94%,1040px);margin:auto;padding:20px 0}header,.tools,section,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #dbe3ef;padding-bottom:14px}a{color:#124fef;font-weight:bold;text-decoration:none}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;margin:15px 0}select,button{font:600 15px Arial;color:inherit;background:white;border:1px solid #c4d1e4;padding:10px 14px;border-radius:9px;cursor:pointer;min-height:42px}button:hover{background:#ecf2ff}#play{background:#124fef;color:white;border:0;min-width:78px}.tools{justify-content:center;margin:12px 0}.stage{position:relative;display:grid;place-items:center;height:clamp(270px,54dvh,610px);border-radius:14px;background-color:#eef4fb;background-image:linear-gradient(#6d88ae16 1px,transparent 1px),linear-gradient(90deg,#6d88ae16 1px,transparent 1px);background-size:30px 30px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;outline-offset:2px}.stage:active{cursor:grabbing}img{position:absolute;object-fit:contain;width:100%;height:100%;pointer-events:none}#coords{position:absolute;top:12px;left:12px;font:600 13px monospace;color:#174fcb;background:#ffffffde;border-radius:6px;padding:6px 10px}label{display:flex;align-items:center;gap:10px;flex:1;font-weight:bold;min-width:240px}input{flex:1;min-width:80px;accent-color:#124fef}output{font:600 14px monospace;width:5ch}p{color:#475b75;text-align:center;margin:10px 0;font-size:15px}footer{margin-top:20px;border-top:1px solid #dbe3ef;padding-top:14px;font-size:14px;color:#475b75}@media(max-width:650px){section{margin-bottom:12px;gap:5px}select{width:100%}.tools{gap:6px}button{font-size:14px;padding:8px 11px}p{font-size:14px}}
+body.embedded header,body.embedded footer,body.embedded h1{display:none}body.embedded main{padding:6px 0}body.embedded select{margin:0 auto 8px}body.embedded .stage{height:clamp(220px,calc(100dvh - 218px),610px)}@media(max-width:640px){body.embedded .stage{height:clamp(175px,calc(100dvh - 307px),540px)}} </style>
+<main>
+<header><strong>Joan Delgadillo</strong><a href="https://joanspider7.github.io/#projects">← All projects</a></header>
+<section><h1>CubeSat component viewer</h1>
+<select id="model" aria-label="Component">
+<optgroup label="LIONESS · 6U"><option value="assembly">LIONESS · Assembly</option><option value="frame">LIONESS · Frame</option><option value="avionics">LIONESS · Avionics</option></optgroup>
+<optgroup label="LionCub · 1U"><option value="lioncub">LionCub · Assembly</option><option value="slider">LionCub · Slider assembly</option><option value="carriage">LionCub · Slider only</option><option value="printed">LionCub · 3D print rail</option><option value="resin">LionCub · Resin rail</option></optgroup></select></section>
+<div class="stage" id="stage" tabindex="0" aria-label="Rotate using arrow keys. Plus and minus zoom. Home resets."><img id="part" draggable="false" alt=""><span id="coords"></span></div>
+<p>Drag sideways to turn or vertically to tilt. Use the arrow keys for 15° steps. Shift-drag or use two fingers to pan.</p>
+<section><label>Turn<input id="yaw" type="range" min="0" max="23" value="0"><output id="az"></output></label>
+<label>Tilt<input id="pitch" type="range" min="-6" max="6" value="2"><output id="el"></output></label></section>
+<div class="tools"><button id="play">Play</button><button data-pitch="6">Top</button><button data-pitch="0">Side</button><button data-pitch="-6">Bottom</button><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset</button></div>
+<footer><span>Columbia Space Initiative · Team CAD renders</span><span>Preflight designs · Colors distinguish parts</span></footer>
+</main>
+<script>
+if(self!==top)document.body.classList.add('embedded');const frames={}, valid=new Set([...document.querySelectorAll('option')].map(el=>el.value));
+const $=id=>document.getElementById(id),stage=$('stage'),model=$('model'),part=$('part');
+let yaw=0,pitch=2,zoom=1,panX=0,panY=0,timer=null,anchor=null,prev='',points=new Map();
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function paint(){if(!frames[model.value])return;
+ yaw=(yaw%24+24)%24;pitch=Math.min(6,Math.max(-6,pitch));zoom=Math.max(1,Math.min(3,zoom));
+ let x=stage.clientWidth*(zoom-1)/2,y=stage.clientHeight*(zoom-1)/2;
+ panX=Math.max(-x,Math.min(x,panX));panY=Math.max(-y,Math.min(y,panY));
+ let index=(pitch+6)*24+yaw,key=model.value+index;
+ if(key!==prev){part.src='data:image/webp;base64,'+frames[model.value][index];prev=key}
+ part.style.transform='translate('+panX+'px,'+panY+'px) scale('+zoom+')';
+ $('yaw').value=yaw;$('pitch').value=pitch;$('az').value=yaw*15+'°';$('el').value=pitch*15+'°';
+ $('coords').textContent='Turn '+$('az').value+'  /  Tilt '+$('el').value;
+ part.alt=model.selectedOptions[0].textContent+' · '+$('coords').textContent;
+ $('less').disabled=zoom<=1;$('more').disabled=zoom>=3;
+}
+function reset(){stop();yaw=0;pitch=2;zoom=1;panX=panY=0;paint()}
+$('reset').onclick=reset;model.onchange=load;
+async function load(){
+ const id=model.value;
+ stop();prev='';part.hidden=true;part.style.visibility='hidden';$('coords').textContent='Loading views…';
+ try{
+ if(!frames[id]){
+ const res=await fetch('orbit-'+id+'.json');if(!res.ok)throw Error();
+ frames[id]=await res.json();
+ }
+ if(model.value===id){part.hidden=false;part.style.visibility='visible';reset()}
+ }catch(e){if(model.value===id)$('coords').textContent='Could not load views. Select another model and retry.'}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('closeOrbit',location.origin)});
+
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';timer=setInterval(()=>{yaw++;paint()},145)};
+for(const b of document.querySelectorAll('[data-pitch]'))b.onclick=()=>{stop();pitch=+b.dataset.pitch;panX=panY=0;paint()};
+$('yaw').oninput=e=>{stop();yaw=+e.target.value;paint()};$('pitch').oninput=e=>{stop();pitch=+e.target.value;paint()};
+$('more').onclick=()=>{zoom+=.25;paint()};$('less').onclick=()=>{zoom-=.25;paint()};
+stage.onkeydown=e=>{let fn={ArrowLeft:()=>yaw--,ArrowRight:()=>yaw++,ArrowUp:()=>pitch++,ArrowDown:()=>pitch--,'+':()=>zoom+=.25,'=':()=>zoom+=.25,'-':()=>zoom-=.25,Home:reset}[e.key];if(fn){e.preventDefault();stop();fn();paint()}};
+function start(){
+ let [a,b]=[...points.values()];if(!a){anchor=null;return}
+ anchor={yaw,pitch,zoom,panX,panY,x:a.clientX,y:a.clientY};
+ if(b){anchor.dist=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;anchor.x=(a.clientX+b.clientX)/2;anchor.y=(a.clientY+b.clientY)/2}
+}
+stage.onpointerdown=e=>{stop();stage.setPointerCapture(e.pointerId);points.set(e.pointerId,e);start()};
+stage.onlostpointercapture=e=>{points.delete(e.pointerId);start()};
+stage.onpointermove=e=>{
+ if(!points.has(e.pointerId)||!anchor)return;
+ points.set(e.pointerId,e);let [a,b]=[...points.values()];
+ if(b||e.shiftKey){
+ let x=a.clientX,y=a.clientY;
+ if(b){zoom=anchor.zoom*Math.hypot(x-b.clientX,y-b.clientY)/anchor.dist;x=(x+b.clientX)/2;y=(y+b.clientY)/2}
+ panX=anchor.panX+x-anchor.x;panY=anchor.panY+y-anchor.y
+ }else{
+ yaw=anchor.yaw+Math.round((a.clientX-anchor.x)*24/stage.clientWidth);
+ pitch=anchor.pitch+Math.round((anchor.y-a.clientY)*12/stage.clientHeight)
+ }paint()
+};
+if(valid.has(location.hash.slice(1)))model.value=location.hash.slice(1);
+window.addEventListener('resize',paint);load();
+</script></html>

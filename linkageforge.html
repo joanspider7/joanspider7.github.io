@@ -1,47 +1,199 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LinkageForge | Joan Delgadillo</title>
-<link rel="icon" href="mark.svg"><style>
-*{box-sizing:border-box}body{margin:auto;width:min(92%,1060px);color:#101e34;font:17px/1.55 Arial,sans-serif;padding:24px 0 60px}header,nav,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #cedaea}a{color:#124fef;text-decoration:none;font-size:15px}section{padding-top:40px}small,output{font: bold 13px monospace;color:#124fef}small{letter-spacing:1.4px}h1,h2{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.05em;margin:8px 0}p{color:#44546b;max-width:73ch;margin:12px 0 24px}.panel{border-radius:18px;background:#f0f5fc;display:grid;grid-template-columns:2fr 1fr;align-items:center;overflow:hidden;margin:22px 0}aside{padding:24px;background:#e5edfa;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:16px}aside p{margin:0;font-size:15px}button{cursor:pointer;font:bold 14px Arial;padding:12px 16px;border:0;background:white;color:#101e34;border-radius:9px}button[aria-pressed=true],#play{color:white;background:#124fef}input{width:100%;margin:0;accent-color:#124fef;cursor:pointer}label{font-size:15px;font-weight:bold;gap:5px}svg{display:block;width:100%;background:radial-gradient(#c7d5eb 1px,transparent 1px) center/20px 20px}#part{width:min(100%,430px);aspect-ratio:1;margin:auto;background-size:600% 600%;touch-action:pan-y;cursor:grab}#part:active{cursor:grabbing}article{padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:30px;border-bottom:1px solid #cedaea}article p{font-size:16px}#chooser{display:grid;gap:6px}#chooser button{text-align:left}@media(max-width:730px){.panel,article{grid-template-columns:1fr}article{gap:0}aside{padding:18px}#part{width:90%}}
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkageForge | Joan Delgadillo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142643;background:#f6f8fc;font:16px/1.5 Arial,sans-serif;--blue:#174edf;--line:#d6e0ee;--gray:#50617a}
+main{width:min(1160px,94%);margin:auto;padding-bottom:54px}header,.line,.tools,.legend,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+a{color:var(--blue);text-decoration:none;font-weight:bold}h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,60px);letter-spacing:-.055em;line-height:1.14}h2{font-size:19px;letter-spacing:-.025em}small,output,.key{font:600 13px/1.4 monospace;color:var(--blue)}p{color:var(--gray);max-width:76ch}p.intro{margin:8px 0 22px}.box{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns: minmax(0,1.95fr) minmax(315px,1fr);gap:16px;margin:16px 0}.side{display:flex;flex-direction:column;gap:12px}button,select{background:#fff;border:1px solid #cbd6e6;border-radius:8px;color:inherit;font:600 14px Arial;padding:10px 12px;cursor:pointer}button:hover,select:hover{background:#edf4ff}button:disabled{opacity:.5;cursor:default}#play{background:var(--blue);color:white;border:0;min-width:88px}input{accent-color:var(--blue);cursor:pointer;margin:0}input[type=range]{width:100%}label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}.slider{display:grid;grid-template-columns:1fr auto;row-gap:5px}.slider input{grid-column:1/3}.tools,.legend{justify-content:flex-start;gap:10px 16px}.legend{font-size:13px;font-weight:bold}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 5px 3px 0;background:currentColor}.legend span{white-space:nowrap}.drawing{display:flex;flex-direction:column;gap:14px}.drawing canvas{background:#f3f7fe;border-radius:10px;display:block;width:100%;margin:auto 0}#note,.fine{font-size:14px}#note{margin-top:4px}.status{padding:12px 14px;border-radius:9px;background:#eef5ff}.status.warn{background:#fff4df}.status.warn b{color:#91430d}
+hr{width:100%;border:0;border-top:1px solid var(--line);margin:2px 0}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.charts canvas{width:100%;display:block;cursor:crosshair;touch-action:pan-y}.charts h2{margin-bottom:6px}.stats{font-family:monospace;font-size:14px;display:flex;justify-content:space-between}.stats span:first-child{color:#7642ba}.stats span+span{color:#007464}footer{margin-top:20px}.story{margin:26px 0}.story p{margin:8px 0 12px}
+@media(max-width:830px){.grid,.charts{grid-template-columns:1fr}.box{padding:14px}.side{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.side :is(h2,hr,p){grid-column:1/-1}.tools{gap:10px}header{margin-bottom:16px}button,select{padding:10px}.drawing{gap:10px}}
 </style>
-<header><strong>Joan Delgadillo</strong><nav><a href="./#projects">← All projects</a></nav></header>
-<section id=forge><small>KINEMATICS &nbsp;·&nbsp; PYTHON</small><h1>LinkageForge</h1>
-<p>How does a rotating crank make a rocker swing? I built a four-bar simulator in Jupyter to make that motion easier to see. In this browser adaptation, change the blue crank’s length and watch how the orange point’s path changes.</p>
-<div class=panel><svg viewBox="0 0 660 440" role=img aria-label="Four-bar linkage with fixed pivots, blue crank, navy coupler, teal rocker and orange coupler path">
-<g transform="translate(182 284) scale(86 -86)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M0 0H3.5" stroke="#93a5bf" stroke-width=".1" stroke-dasharray=".12 .14"/>
-<path d="M-.22 -.25 L0 0 .22 -.25Z M3.28 -.25 L3.5 0 3.72 -.25Z" fill="#99aec9"/>
-<path id=trace stroke="#df601b" stroke-width=".03"/>
-<path id=plate fill="#cedcef" stroke="#8599b4" stroke-width=".02"/>
-<g stroke-width=".17"><path id=crank stroke="#124fef"/><path id=bar stroke="#101e34"/><path id=rocker stroke="#00837d"/></g>
-<g fill="white" stroke="#101e34" stroke-width=".045"><circle r=".103"/><circle cx="3.5" r=".103"/><circle id=A r=".103"/><circle id=B r=".103"/><circle id=P r=".105" fill="#ef722b" stroke="white"/></g></g>
-<g font-family="monospace" font-size="15" font-weight="bold"><text x="24" y="34" fill="#124fef">CRANK</text><text x="106" y="34" fill="#101e34">COUPLER</text><text x="206" y="34" fill="#00837d">ROCKER</text><text x="300" y="34" fill="#c34e0c">POINT PATH</text></g></svg>
-<aside>
-<label>Crank length <output id=lengthOut></output><input id=len type=range min=.5 max=1.4 step=.05 value=1></label>
-<label>Input angle <output id=angleOut></output><input id=theta type=range min=0 max=360 value=45></label>
-<label>Speed <output id=speedOut></output><input id=speed type=range min=2 max=24 value=10></label>
-<nav><button id=play>Play</button><button id=reset>Reset</button></nav>
-<p>Fixed lengths in relative units: coupler 3, rocker 2.5, ground 3.5. This range keeps the crank free to turn a full revolution.</p></aside></div>
-<article><div><b>Building the simulator</b><p>I used NumPy and SciPy to solve for joint positions, angular velocities and accelerations. I added controls with ipywidgets and used Matplotlib to animate the mechanism and trace a point fixed to the coupler.</p></div>
-<div><b>Checking the motion</b><p>I compared the solver with hand calculations. Six tests check link lengths, joint positions at 0° and 90°, Grashof classification, coupler path closure and velocity consistency.</p></div></article></section>
-<a href="./#projects" style="display:inline-block;margin-top:24px">← All projects</a><script>
-const $=s=>document.getElementById(s), rad=Math.PI/180;
-function solve(t){
- let a=+$('len').value,x=a*Math.cos(t),y=a*Math.sin(t),u=3.5-x,v=-y,d=Math.hypot(u,v),q=(d*d+9-6.25)/(2*d),h=Math.sqrt(9-q*q),bx=x+(q*u-h*v)/d,by=y+(q*v+h*u)/d,r=Math.atan2(by-y,bx-x)+.3;
- return [[x,y],[bx,by],[x+1.5*Math.cos(r),y+1.5*Math.sin(r)]]
+<main><header><strong>Joan Delgadillo</strong><a href="https://joanspider7.github.io/#projects">← All projects</a></header>
+<small>MECHANISMS / KINEMATICS</small>
+<h1>LinkageForge</h1>
+<p class="intro">How does a rotating crank make a follower swing? I built a four-bar simulator in Python to explore that question. Try this browser version: press Play, then change a link length and watch the orange path.</p>
+<div class="line"><label>Example <select id="preset"><option>Crank–rocker</option><option>Double crank</option><option>Double rocker</option><option>Non-Grashof</option><option>Change point</option><option disabled>Custom</option></select></label>
+<div class="tools"><button id="reset">Reset all</button><button id="csv">Export CSV</button><button id="gif">Save GIF</button></div></div>
+<div class="grid">
+<section class="box drawing">
+<div class="legend"><span style="color:#174edf"><i></i>Crank</span><span style="color:#7642ba"><i></i>Coupler</span><span style="color:#007464"><i></i>Follower</span><span style="color:#64758d"><i></i>Ground</span><span style="color:#b84b08"><i></i>Tracer P</span></div>
+<canvas id="view" width="1200" height="720" role="img" aria-label="Four-bar mechanism showing joints A and B and the path of point P"></canvas>
+<div class="tools"><label><input type="checkbox" id="path" checked>Full path</label><label><input type="checkbox" id="vel">Velocity</label><label><input type="checkbox" id="acc">Acceleration</label><button id="clear">Clear trace</button></div>
+<div class="line"><button id="play">▶ Play</button><label for="angle">Input angle</label><output id="deg"></output></div>
+<input id="angle" aria-label="Input angle" type="range" min="0" max="360" step=".1" value="45">
+<div class="status"><b id="kind"></b><p id="note"></p></div>
+</section>
+<section class="box side" id="settings"><h2>Link lengths</h2></section>
+</div>
+<div class="line"><h2>Motion analysis</h2><small id="readout"></small></div>
+<p class="fine">Select a point on either plot to inspect the mechanism at that input angle. Gaps indicate unreachable or singular positions.</p>
+<div class="charts">
+<section class="box"><h2>Angular velocity · rad/s</h2><canvas id="omega" width="960" height="380" aria-label="Angular velocities versus crank angle"></canvas><div class="stats"><span id="w2"></span><span id="w3"></span></div></section>
+<section class="box"><h2>Angular acceleration · rad/s²</h2><canvas id="alpha" width="960" height="380" aria-label="Angular accelerations versus crank angle"></canvas><div class="stats"><span id="a2"></span><span id="a3"></span></div></section></div>
+<p class="fine" id="exportInfo" role="status">CSV samples point P and both links at 1° intervals. GIF exports one cycle for fully rotating inputs.</p>
+<section class="story"><h2>From equations to motion</h2>
+<p>In my original Jupyter notebook, I used NumPy and SciPy to solve the linkage equations, ipywidgets for the controls, and Matplotlib for animations and plots. I checked joint positions against hand calculations and tested whether the links kept their lengths through a full turn.</p>
+<p>Here the two moving links meet at the intersection of two circles. The browser solves for that joint, then differentiates the closed loop to calculate velocity and acceleration at constant input speed. Positive rotation is counterclockwise. Blue and green arrows show joint velocity; red and amber show acceleration. Each vector family uses its own display scale.</p>
+<p>Grashof’s rule compares the shortest plus longest link with the other two. Which link is fixed determines whether the input can turn all the way around. Try the double rocker, then switch back to the crank–rocker to compare their available angles.</p></section>
+<footer><a href="https://joanspider7.github.io/#projects">← All projects</a><span>Joan Delgadillo · Mechanical Engineering</span></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), R=Math.PI/180, {cos,sin,hypot,abs}=Math;
+let a,b,c,d,rpm,r,offset,angle=45,states=[],trail=[],running=false,last=0,frame,scale,cx,cy,full,kind,intervals,plots=[],allowed;
+const presets=[[1,3,2.5,3.5],[3,2.5,3.5,1],[3,1,2.5,3.5],[2.5,3,2,4],[2,3,2.5,3.5]];
+function solve(deg){
+ const t=deg*R,x=a*cos(t),y=a*sin(t),u=d-x,v=-y,L=hypot(u,v);
+ if(L<1e-9||L>b+c+1e-9||L<abs(b-c)-1e-9)return null;
+ const m=(L*L+b*b-c*c)/(2*L),h=Math.sqrt(Math.max(0,b*b-m*m)),X=(m*u-h*v)/L,Y=(m*v+h*u)/L;
+ const U=x+X-d,V=y+Y,phi=Math.atan2(Y,X)+offset*R,det=X*V-Y*U;
+ let s={A:[x,y],B:[d+U,V],P:[x+r*cos(phi),y+r*sin(phi)]};
+ if(abs(det)<1e-7*b*c)return s;
+ const w=rpm*Math.PI/30;
+ // Differentiate A + (B-A) - (B-O4) = O4 in Cartesian coordinates.
+ const pair=(i,j)=>[(i*U+j*V)/det,(i*X+j*Y)/det];
+ const [w2,w3]=pair(w*y,-w*x),[a2,a3]=pair(w*w*x+w2*w2*X-w3*w3*U,w*w*y+w2*w2*Y-w3*w3*V);
+ return {...s,w2,w3,a2,a3,va:[-w*y,w*x],vb:[-w3*V,w3*U],aa:[-w*w*x,-w*w*y],ab:[-a3*V-w3*w3*U,a3*U-w3*w3*V]};
 }
-let angle=45,run=false,last;
-function draw(){
- const [a,b,p]=solve(angle*rad);
- for(let [id,pos] of Object.entries({A:a,B:b,P:p})){ $(id).setAttribute('cx',pos[0]);$(id).setAttribute('cy',pos[1]) }
- for(let [id,path] of Object.entries({crank:'M0 0L'+a,bar:'M'+a+'L'+b,rocker:'M3.5 0L'+b,plate:'M'+a+'L'+b+'L'+p+'Z'}))$(id).setAttribute('d',path);
- $('theta').value=Math.round(angle);$('angleOut').value=Math.round(angle)+'°';$('speedOut').value=$('speed').value+' rpm'
+const fields=[['a','Crank · a',.2,5,.1,1],['b','Coupler · b',.2,6,.1,3],['c','Follower · c',.2,5,.1,2.5],['d','Ground · d',.2,6,.1,3.5],['rpm','Speed',1,120,1,30,' rpm'],['r','Distance · r',0,4,.1,1],['off','Offset · δ',-180,180,1,0,'°']];
+fields.forEach(([id,name,min,max,step,value],i)=>{
+ if(i===4)$('settings').insertAdjacentHTML('beforeend','<p class="fine">Lengths use the same relative unit.</p><hr><h2>Drive</h2>');
+ if(i===5)$('settings').insertAdjacentHTML('beforeend','<hr><h2>Tracer point P</h2><p class="fine">Distance from joint A and angle relative to the coupler.</p>');
+ $('settings').insertAdjacentHTML('beforeend','<label class="slider">'+name+'<output id="'+id+'Val"></output><input type="range" aria-label="'+name+'" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>');
+ $(id).oninput=()=>{if(i<4)$('preset').selectedIndex=5;rebuild(i!==4)};
+});
+function rebuild(clear=true){
+ [a,b,c,d,rpm,r,offset]=fields.map(([id,,,,step,,unit])=>{let n=+$(id).value;$(id+'Val').value=n.toFixed(step===1?0:1)+(unit||'');return n});
+ const [s,p,q,l]=[a,b,c,d].sort((x,y)=>x-y),diff=s+l-p-q;
+ kind=l>s+p+q+1e-8?'Cannot assemble':abs(l-s-p-q)<1e-8?'Locked':abs(diff)<1e-8?'Change point':diff>0?'Non-Grashof':s===a?'Crank–rocker':s===d?'Double crank':s===b?'Double rocker':'Rocker–crank';
+ let limit=z=>Math.acos(Math.min(1,Math.max(-1,(a*a+d*d-z*z)/(2*a*d))))/R;
+ let low=limit(abs(b-c)),high=limit(b+c);
+ full=abs(a-d)>abs(b-c)+1e-8&&a+d<b+c-1e-8;
+ intervals=kind==='Cannot assemble'?[]:low<1e-6&&high>179.999999?[[0,360]]:low<1e-6?[[0,high],[360-high,360]]:high>179.999999?[[low,360-low]]:[[low,high],[360-high,360-low]];
+ allowed=intervals.map(([i,j])=>i.toFixed(1)+'°–'+j.toFixed(1)+'°').join(' or ');
+ states=Array.from({length:361},(_,i)=>solve(i));
+ let points=[[0,0],[d,0]];
+ for(const st of states)if(st)points.push(st.A,st.B,st.P);
+ let bounds=k=>[Math.min(...points.map(pt=>pt[k])),Math.max(...points.map(pt=>pt[k]))];
+ let [x0,x1]=bounds(0),[y0,y1]=bounds(1);cx=(x0+x1)/2;cy=(y0+y1)/2;scale=Math.min(980/(x1-x0),540/(y1-y0));
+ if(clear){trail=[];if(!solve(angle)&&intervals.length&&high-low>.0001)angle=(low+high)/2}
+ if(!full&&running)stop();
+ $('kind').textContent=kind;
+ $('gif').disabled=!full;$('csv').disabled=!states.some(Boolean);
+ plots=['w','a'].map(k=>makePlot(k));render()
 }
-function update(){
- $('trace').setAttribute('d','M'+Array.from({length:360},(_,i)=>solve(i*rad)[2]).join('L')+'Z');
- $('lengthOut').value=(+$('len').value).toFixed(2);draw()
+function scene(ctx,st,history){
+ const xy=([x,y])=>[600+(x-cx)*scale,360-(y-cy)*scale];
+ ctx.fillStyle='#f3f7fe';ctx.fillRect(0,0,1200,720);ctx.fillStyle='#cedbed';
+ for(let i=20;i<1200;i+=40)for(let j=20;j<720;j+=40)ctx.fillRect(i,j,3,3);
+ function line(pts,color,width,dash=[]){
+ ctx.beginPath();let prev=null;
+ for(const pt of pts){if(!pt){prev=null;continue}let z=xy(pt);if(!prev)ctx.moveTo(...z);else ctx.lineTo(...z);prev=z}
+ ctx.lineCap='round';ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+ }
+ function joint(pt,name,color='#152844',size=13){
+ let [x,y]=xy(pt);ctx.beginPath();ctx.arc(x,y,size,0,2*Math.PI);ctx.fillStyle='white';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle=color;ctx.stroke();
+ ctx.font='bold 27px Arial';ctx.fillStyle=color;ctx.fillText(name,x+16,y-18)
+ }
+ const O=[0,0],D=[d,0];
+ line([O,D],'#7789a4',11,[15,16]);
+ if($('path').checked)line(states.map(s=>s?.P),'#df7329',4,[8,8]);
+ line(history,'#d75709',6);
+ if(st){
+ let {A,B,P}=st;
+ line([O,A],'#174edf',22);line([A,B],'#7642ba',22);line([B,D],'#007464',22);
+ if(abs(offset)>0)line([A,P,B],'#936037',3,[8,7]);
+ joint(A,'A');joint(B,'B');if(r>0)joint(P,'P','#d85604',9);
+ function arrow(pt,v,k,color){
+ let [x,y]=xy(pt),dx=v[0]*k,dy=-v[1]*k,n=hypot(dx,dy);
+ if(n<4)return;
+ let t=Math.atan2(dy,dx);ctx.save();ctx.translate(x,y);ctx.rotate(t);ctx.strokeStyle=color;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(n,0);ctx.lineTo(n-15,9);ctx.moveTo(n,0);ctx.lineTo(n-15,-9);ctx.stroke();ctx.restore()
+ }
+ if(st.va)for(let [key,ar,br,colors] of [['vel',st.va,st.vb,['#1379ea','#008949']],['acc',st.aa,st.ab,['#ce303c','#b77100']]]){
+ if($(key).checked){let k=90/Math.max(hypot(...ar),hypot(...br),1e-8);arrow(A,ar,k,colors[0]);arrow(B,br,k,colors[1])}}
+ }else{ctx.fillStyle='#8f4109';ctx.font='bold 32px Arial';ctx.fillText('No solution at this angle',36,58)}
+ joint(O,'');joint(D,'')
 }
-let raf;
-function tick(now){if(last)angle=(angle+Math.min(now-last,60)*.006*Number($('speed').value))%360;last=now;draw();raf=requestAnimationFrame(tick)}
-function playing(on){cancelAnimationFrame(raf);run=on;last=null;$('play').textContent=run?'Pause':'Play';if(run)raf=requestAnimationFrame(tick)}
-$('play').onclick=()=>playing(!run);$('len').oninput=update;$('speed').oninput=draw;$('theta').oninput=()=>{playing(false);angle=+$('theta').value;draw()};
-$('reset').onclick=()=>{playing(false);angle=45;$('speed').value=10;$('len').value=1;update()};update();
+function makePlot(k){
+ let c=document.createElement('canvas');c.width=960;c.height=380;let g=c.getContext('2d');
+ let lim=Math.max(1e-8,...states.flatMap(s=>[abs(s?.[k+2]||0),abs(s?.[k+3]||0)]));
+ g.font='23px Arial';g.fillStyle='#465a77';g.lineWidth=2;
+ for(let j=-2;j<=2;j++){
+ let y=165-j*70;g.strokeStyle=j?'#e0e6f0':'#abbad0';g.beginPath();g.moveTo(114,y);g.lineTo(910,y);g.stroke();g.textAlign='right';g.fillText((lim*j/2).toPrecision(2),105,y+7,100)
+ }
+ g.textAlign='center';for(let j=0;j<=4;j++)g.fillText(j*90+'°',114+j*199,352);
+ for(let n of [2,3]){
+ g.beginPath();g.strokeStyle=n===2?'#7642ba':'#007464';g.lineWidth=4;let pen=false;
+ states.forEach((s,i)=>{let v=s?.[k+n];if(v==null){pen=false;return}
+ g[pen?'lineTo':'moveTo'](114+i*796/360,165-v/lim*140);pen=true});g.stroke()
+ }return c
+}
+function render(){
+ let st=solve(angle);
+ scene($('view').getContext('2d'),st,trail);
+ $('angle').value=angle;$('deg').value=angle.toFixed(1)+'°';$('readout').textContent=angle.toFixed(1)+'° · '+rpm+' rpm';
+ $('note').parentNode.classList.toggle('warn',!full);
+ $('note').textContent=full?'The input can turn a full 360°.':!intervals.length?'The longest link exceeds the sum of the other three. Shorten it to assemble the mechanism.':kind==='Locked'?'The links can only align in one straight line.':(!st?'Unreachable or indeterminate position. ':!st.va?'Toggle position. Rates are undefined. ':'')+'Input range: '+allowed+'. '+(kind==='Change point'?'Scrub the angle to inspect the alignment.':'Playback stops at the motion limit.');
+ $('play').disabled=(!st?.va&&!running)||kind==='Change point'||kind==='Locked';
+ for(let id of ['w2','w3','a2','a3'])$(id).textContent=(id[1]==2?'Coupler ':'Follower ')+(st?.[id]==null?'—':st[id].toFixed(2));
+ ['omega','alpha'].forEach((id,i)=>{let g=$(id).getContext('2d');g.clearRect(0,0,960,380);g.drawImage(plots[i],0,0);g.fillStyle='#174edf';g.fillRect(113+angle*796/360,15,3,300)})
+}
+function stop(){cancelAnimationFrame(frame);running=false;last=0;$('play').textContent='▶ Play'}
+function tick(now){
+ let delta=last?Math.min(80,now-last)*.006*rpm:0;last=now;
+ let end=intervals.find(([i,j])=>angle>=i-1e-7&&angle<=j+1e-7)?.[1]??angle;
+ if(!full&&end===360&&angle+delta>=360)end+=intervals[0][1];
+ let hit=!full&&angle+delta>=end;
+ angle=hit?end%360:(angle+delta)%360;
+ trail.push(solve(angle)?.P);if(trail.length>5000)trail.shift();
+ if(hit||!solve(angle)?.va)stop();render();if(running)frame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(running)return stop();running=true;$('play').textContent='Pause';frame=requestAnimationFrame(tick)};
+function seek(n){stop();angle=Math.max(0,Math.min(360,n));trail=[];render()}
+$('angle').oninput=e=>seek(+e.target.value);
+for(let id of ['omega','alpha'])$(id).onclick=e=>{if(!$('angle').disabled)seek((e.offsetX/$(id).clientWidth*960-114)*360/796)};
+for(let id of ['vel','acc','path'])$(id).onchange=render;
+$('clear').onclick=()=>{trail=[];$('path').checked=false;render()};
+$('preset').onchange=()=>{stop();presets[$('preset').selectedIndex].forEach((v,i)=>$(fields[i][0]).value=v);angle=45;rebuild()};
+$('reset').onclick=()=>{for(let [id,,,,,v] of fields)$(id).value=v;$('path').checked=true;$('vel').checked=$('acc').checked=false;$('preset').selectedIndex=0;$('preset').onchange()};
+function download(blob,name){let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+$('csv').onclick=()=>{
+ let rows=['theta1_deg,P_x,P_y,omega2_rad_s,omega3_rad_s,alpha2_rad_s2,alpha3_rad_s2'];
+ states.forEach((s,i)=>{if(s)rows.push([i,...s.P,s.w2,s.w3,s.a2,s.a3].join(','))});
+ download(new Blob([rows.join('\r\n')],{type:'text/csv'}),'coupler_curve.csv')
+};
+// GIF89a, 128-color global palette. Clear the dictionary before 8-bit codes overflow.
+function encode(pixels){
+ let packed=[],dict=new Map(),prefix=pixels[0];packed.push(128);
+ for(let i=1;i<pixels.length;i++){
+ let p=pixels[i],key=prefix*128+p;
+ if(dict.has(key)){prefix=dict.get(key);continue}
+ packed.push(prefix);dict.set(key,130+dict.size);prefix=p;
+ if(dict.size===120){packed.push(128);dict.clear()}
+ }packed.push(prefix,129);return packed
+}
+$('gif').onclick=async()=>{
+ stop();let msg=$('exportInfo'),inputs=[...document.querySelectorAll('input,button,select')].filter(e=>!e.disabled);
+ inputs.forEach(e=>e.disabled=true);
+ try{
+ const w=500,h=300,word=n=>[n&255,n>>8],ascii=t=>Array.from(t,x=>x.charCodeAt(0));
+ let bytes=[...ascii('GIF89a'),...word(w),...word(h),246,0,0];
+ for(let i=0;i<128;i++)bytes.push(Math.round((i>>4)*255/7),Math.round((i>>2&3)*255/3),Math.round((i&3)*255/3));
+ bytes.push(33,255,11,...ascii('NETSCAPE2.0'),3,1,0,0,0);
+ let canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;let g=canvas.getContext('2d',{willReadFrequently:true});g.scale(w/1200,h/720);
+ let n=Math.min(96,Math.round(2400/rpm)),dur=6000/rpm;
+ for(let i=0;i<n;i++){
+ let t=i*360/n;
+ scene(g,solve(t),states.slice(0,Math.floor(t)+1).map(s=>s.P));
+ let data=g.getImageData(0,0,w,h).data,pix=new Uint8Array(w*h);
+ for(let j=0;j<pix.length;j++)pix[j]=Math.round(data[j*4]*7/255)*16+Math.round(data[j*4+1]*3/255)*4+Math.round(data[j*4+2]*3/255);
+ let out=encode(pix);
+ bytes.push(33,249,4,4,...word(Math.round((i+1)*dur/n)-Math.round(i*dur/n)),0,0,44,0,0,0,0,...word(w),...word(h),0,7);
+ for(let j=0;j<out.length;j+=255){let part=out.slice(j,j+255);bytes.push(part.length,...part)}bytes.push(0);
+ if(i%4===0){msg.textContent='Rendering GIF · '+Math.round(100*i/n)+'%';await new Promise(done=>setTimeout(done,0))}
+ }
+ bytes.push(59);download(new Blob([Uint8Array.from(bytes)],{type:'image/gif'}),'linkageforge.gif');msg.textContent='GIF ready · one full revolution at '+rpm+' rpm.'
+ }catch(e){msg.textContent='Could not create the GIF. Try a faster speed.'}finally{inputs.forEach(e=>e.disabled=false);render()}
+};
+rebuild();
 </script></html>

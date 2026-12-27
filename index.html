@@ -8,10 +8,21 @@
 <style>
 .cubspot{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:center;padding:32px 0;border-top:1px solid var(--rule)}
 .tiles{margin-bottom:32px}.cubview{background:radial-gradient(#fbfcff,#dce6f3);border-radius:12px;display:grid;place-items:center;overflow:hidden}
-.cubview img{height:clamp(180px,17vw,240px);padding:16px;object-fit:contain;filter:drop-shadow(2px 8px 6px #20385830);transition:transform .3s}
+.cubview img{height:230px;max-width:100%;object-fit:contain;transition:transform .3s}
 .cubspot:hover img{transform:scale(1.04)}.cubspot h3{margin:8px 0 12px}.cubspot p:not(.tag){max-width:53ch;color:var(--muted);font-size:1.08rem;margin-bottom:12px}
-.zoom.flight{height:auto;margin:auto;width:min(100%,300px)}.zoom.flight img{padding:0;height:auto}
 @media(max-width:760px){.cubspot{grid-template-columns:1fr;gap:16px;border:0;padding:6px 0 32px}.cubview img{height:50vw}}
+
+.spinopen{display:inline-flex;align-items:center;gap:7px;background:white;border:1px solid #b6c8e1;color:#123775;font-weight:700;font-size:.94rem;border-radius:8px;padding:9px 14px;box-shadow:0 2px 5px #21468010;z-index:2}
+.spinopen:hover,#spin button:hover{background:#e7efff;color:#124fef}
+.drawing>.spinopen{position:absolute;bottom:4%;right:4%}
+.spinopen svg{width:22px;height:22px}
+figure .spinopen{margin-top:14px}
+#spin{width:min(900px,95vw);max-height:94dvh;padding:0;color:#101e34;background:white}
+
+#spin{width:min(960px,96vw);height:min(895px,95dvh);border:0;border-radius:16px;overflow:hidden}
+#spin .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;height:54px}
+#spin .bar button{position:static;border:1px solid #cbd5e1;border-radius:8px;color:#18385e;background:white;padding:6px 14px;width:auto;height:auto}
+#spin iframe{display:block;width:100%;height:calc(100% - 54px);border:0}
 </style></head>
 <body id="top">
 <header><div class="wrap nav">
@@ -61,7 +72,7 @@
 <span class="read">View project</span></div></a>
 <a class="cubspot" href="linkageforge.html">
 <div class="cubview"><svg width="100%" viewBox="0 0 360 212" aria-hidden="true"><path d="M92 152H263" stroke="#98acc8" stroke-width="5" stroke-dasharray="8 6"/><ellipse cx="163" cy="88" rx="60" ry="39" transform="rotate(-32 163 88)" fill="none" stroke="#db641b" stroke-width="2"/><g stroke-width="11" stroke-linecap="round"><path d="M92 152L122 113" stroke="#124fef"/><path d="M122 113L257 30" stroke="#101e34"/><path d="M257 30L263 152" stroke="#00837d"/></g><g fill="white" stroke="#101e34" stroke-width="3"><circle cx="92" cy="152" r="7"/><circle cx="122" cy="113" r="7"/><circle cx="257" cy="30" r="7"/><circle cx="263" cy="152" r="7"/></g></svg></div>
-<div><p class="tag">Kinematics · Python</p><h3>LinkageForge</h3><p>Change the crank length in a four-bar linkage and see how it changes the path of a point on the coupler.</p><span class="read">Try the simulator</span></div></a>
+<div><p class="tag">Kinematics · Python</p><h3>LinkageForge</h3><p>I built a four-bar linkage simulator in Python to trace motion and compare angular velocity and acceleration as link lengths change.</p><span class="read">Try the simulator</span></div></a>
 <div class="more"><a href="#amazon"><span class="tag">Amazon</span><h3>Hardware test automation</h3><span class="read">View project</span></a></div>
 </section>
 <section id="about"><div class="wrap block split">
@@ -77,86 +88,18 @@
 <div class="contacts"><a href="mailto:joandelgadillo7@gmail.com">joandelgadillo7@gmail.com</a><a href="https://www.linkedin.com/in/joan-delgadillo" rel="noopener" target="_blank">LinkedIn</a><a href="Joan_Delgadillo_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div></div>
 </div></footer>
 <dialog aria-label="Enlarged project image"><form method="dialog"><button aria-label="Close">Close</button></form><img alt=""><p></p></dialog>
-<style>
-.spinopen{display:inline-flex;align-items:center;gap:7px;background:white;border:1px solid #b6c8e1;color:#123775;font-weight:700;font-size:.94rem;border-radius:8px;padding:9px 14px;box-shadow:0 2px 5px #21468010;z-index:2}
-.spinopen:hover,#spin button:hover{background:#e7efff;color:#124fef}
-.drawing>.spinopen{position:absolute;bottom:4%;right:4%}
-.spinopen svg{width:22px;height:22px}
-figure .spinopen{margin-top:14px}
-#spin{width:min(900px,95vw);max-height:94dvh;padding:0;color:#101e34;background:white}
-#spin .topline,#spin .controls{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:15px 20px;flex-wrap:wrap}
-#spin .topline strong{font:700 clamp(1.1rem,3vw,1.55rem) Space,DM,sans-serif;letter-spacing:-.035em}
-#spin button{border:1px solid #cad6e6;padding:6px 13px;border-radius:7px;min-height:40px;font-weight:700}
-#spin .controls{justify-content:center;padding:12px;gap:7px}
-#spin canvas{display:block;width:100%;height:min(55dvh,560px);min-height:205px;touch-action:none;cursor:grab;background-color:#f0f5fc;background-image:linear-gradient(#6d88ae14 1px,transparent 1px),linear-gradient(90deg,#6d88ae14 1px,transparent 1px);background-size:32px 32px}
-#spin canvas:active{cursor:grabbing}
-#spin canvas:focus-visible{outline:2px solid #124fef;outline-offset:-3px}
-#spin input{flex:1;min-width:68px;max-width:350px;accent-color:#124fef;cursor:grab}
-#spin output{font: .9rem Mono,monospace;min-width:4ch;text-align:center}
-#spin p{font-size:.94rem;text-align:center;margin:0 12px 16px;color:#43546e}
-@media(max-width:550px){#spin .topline{padding:10px 12px}#spin button{padding:4px 10px}#spin canvas{height:42dvh}#spin .controls{gap:5px;padding:10px 7px}.drawing>.spinopen{bottom:0;right:4%;padding:7px 10px}}
-</style>
-<dialog id="spin" aria-labelledby="spinTitle">
-<div class="topline"><strong id="spinTitle"></strong><button id="spinClose">Close</button></div>
-<canvas tabindex="0" aria-label="Drag horizontally to rotate. Use left and right keys to turn, plus and minus to zoom, and Home to reset."></canvas>
-<div class="controls">
-<button id="turn" aria-label="Play rotation">Play</button>
-<input type="range" min="0" max="35" step="1" aria-label="Rotation">
-<output>0°</output>
-<button id="smaller" aria-label="Zoom out">−</button>
-<button id="larger" aria-label="Zoom in">+</button>
-<button id="restore">Reset</button>
-</div>
-<p role="status" id="spinStatus"></p>
-</dialog>
-<script>
+<dialog id="spin" aria-label="CubeSat component viewer"><div class="bar"><strong>CubeSat components</strong><button>Close</button></div><iframe title="Rotate and tilt CAD renders"></iframe></dialog><script>
 document.addEventListener('DOMContentLoaded',()=>{
- const box=document.getElementById('spin'),find=s=>box.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d'),range=find('input'),status=find('p'),play=find('#turn');
+ const box=document.getElementById('spin'),panel=box.querySelector('iframe');
+ function show(id){panel.src='orbit.html#'+id;box.showModal()}
+ box.querySelector('button').onclick=()=>box.close();box.onclose=()=>panel.src='about:blank';
+ box.onclick=e=>{if(e.target===box)box.close()};
+ window.addEventListener('message',e=>{if(e.source===panel.contentWindow&&e.origin===location.origin&&e.data==='closeOrbit')box.close()});
+ window.addEventListener('hashchange',()=>box.close());
  const labels={carriage:'LionCub · Slider only',printed:'LionCub · 3D print rail',resin:'LionCub · Resin rail',assembly:'LIONESS · Assembly',avionics:'LIONESS · Avionics',frame:'LIONESS · Frame',slider:'LionCub · Slider',lioncub:'LionCub · Assembly'};
- let sheet,angle=0,zoom=1,timer,drag=null,x=0,y=0,ready=false;
- function paint(){
-  if(!box.open)return;
-  const scale=Math.min(2,devicePixelRatio||1),w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);
-  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  ctx.clearRect(0,0,w,h);
-  range.value=angle;find('output').textContent=angle*10+'°';range.setAttribute('aria-valuetext',angle*10+' degrees');
-  find('#larger').disabled=zoom>=2.5;find('#smaller').disabled=zoom<=1;
-  if(!ready)return;
-  const size=Math.min(w,h)*zoom;
-  x=Math.max(-Math.max(0,(size-w)/2),Math.min(x,Math.max(0,(size-w)/2)));
-  y=Math.max(-(size-h)/2,Math.min(y,(size-h)/2));if(size<h)y=0;
-  ctx.imageSmoothingQuality='high';
-  const cell=sheet.naturalWidth/6;ctx.drawImage(sheet,angle%6*cell,Math.floor(angle/6)*cell,cell,cell,(w-size)/2+x,(h-size)/2+y,size,size);
- }
- function stop(){clearInterval(timer);timer=null;play.textContent='Play';play.setAttribute('aria-label','Play rotation')}
- function reset(){stop();angle=x=y=0;zoom=1;paint()}
- function turn(n){angle=((n%36)+36)%36;paint()}
- function magnify(n){stop();zoom=Math.min(2.5,Math.max(1,zoom+n));paint()}
- function show(id){
-  find('#spinTitle').textContent=labels[id];ready=false;status.textContent='Loading 360° view…';
-  box.showModal();reset();play.disabled=true;
-  let im=sheet=new Image();
-  im.onload=()=>{if(sheet!==im)return;ready=true;play.disabled=false;status.textContent='Drag to rotate. Zoom in and hold Shift or use two fingers to pan.';paint()};
-  im.onerror=()=>{if(sheet===im)status.textContent='Could not load the rotation. Close and reopen to retry.'};
-  im.src='spin-'+id+'.webp';
- }
- play.onclick=()=>{if(timer)return stop();timer=setInterval(()=>turn(angle+1),110);play.textContent='Pause';play.setAttribute('aria-label','Pause rotation')};
- range.oninput=()=>{stop();turn(+range.value)};
- find('#smaller').onclick=()=>magnify(-.25);find('#larger').onclick=()=>magnify(.25);find('#restore').onclick=reset;
- find('#spinClose').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
- box.onclose=()=>{stop();sheet=null;ready=false;points.clear();drag=null};
- window.addEventListener('hashchange',()=>box.close());new ResizeObserver(paint).observe(canvas);
- canvas.onkeydown=e=>{const action={ArrowLeft:()=>turn(angle-1),ArrowRight:()=>turn(angle+1),Home:reset,'+':()=>magnify(.25),'=':()=>magnify(.25),'-':()=>magnify(-.25)}[e.key];if(action){stop();action();e.preventDefault()}};
- const points=new Map();
- canvas.onpointerdown=e=>{stop();canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,e);drag={left:e.clientX,idx:angle}};
- canvas.onpointermove=e=>{const before=points.get(e.pointerId);if(!before||!drag)return;points.set(e.pointerId,e);
-  if(e.shiftKey||points.size>1){const s=canvas.width/canvas.clientWidth/points.size;x+=(e.clientX-before.clientX)*s;y+=(e.clientY-before.clientY)*s;paint()}
-  else turn(drag.idx+Math.round((e.clientX-drag.left)*36/canvas.clientWidth));
- };
- canvas.onlostpointercapture=e=>{points.delete(e.pointerId);drag=null};
  function button(getId){
   const el=document.createElement('button');el.className='spinopen';
-  el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><circle cx="12" cy="12" r="8.3"/><ellipse cx="12" cy="12" rx="3.4" ry="8.3"/></svg>360° view';
+  el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><circle cx="12" cy="12" r="8.3"/><ellipse cx="12" cy="12" rx="3.4" ry="8.3"/></svg>Rotate &amp; tilt';
   el.setAttribute('aria-haspopup','dialog');el.onclick=()=>show(getId());return el;
  }
  document.querySelector('.drawing').append(button(()=>document.querySelector('[data-model][aria-pressed=true]').dataset.model));
@@ -166,7 +109,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    fig.append(button(()=>id));
    if(id==='slider'){
     const row=document.createElement('div');row.style='display:flex;flex-wrap:wrap;gap:8px;margin-top:18px';
-    const title=document.createElement('strong');title.textContent='Explore individual parts in 360°';title.style.flexBasis='100%';row.append(title);
+    const title=document.createElement('strong');title.textContent='Explore individual parts';title.style.flexBasis='100%';row.append(title);
     for(const key of ['carriage','printed','resin']){const el=button(()=>key);el.textContent=labels[key].split(' · ')[1];el.style.margin='0';row.append(el)}
     fig.append(row);
    }
@@ -174,5 +117,4 @@ document.addEventListener('DOMContentLoaded',()=>{
  }}
  enhance();window.addEventListener('hashchange',enhance);
 });
-</script>
-</body></html>
+</script></body></html>
